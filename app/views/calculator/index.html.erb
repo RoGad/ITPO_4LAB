@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №4 - Гаделия Роман Денисович</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>ЛАБОРАТОРНАЯ РАБОТА №4</h1>
+        <p>Гаделия Роман Денисович</p>
+    </div>
+
+    <div id="message"></div>
+
+    <div class="content">
+        <!-- Формула -->
+        <div class="section">
+            <h2 class="section-title">Формула для вычисления</h2>
+            <div class="formula-box">
+                (a · x² + b · x + c) / (d · x + f)
+            </div>
+            <div class="warning-box">
+                ⚠️ <strong>Внимание!</strong> При вводе значений аргументов d = 0 и f = 0 необходимо следить, чтобы знаменатель
+                (d · x + f) не был равен нулю, иначе деление невозможно!
+            </div>
+        </div>
+
+        <!-- Таблица-подсказка -->
+        <div class="section">
+            <h2 class="section-title">Таблица-подсказка для ввода данных</h2>
+            <table id="constantsTable">
+                <thead>
+                <tr>
+                    <th>Аргументы</th>
+                    <th>Диапазон аргумента</th>
+                    <th>Дискрет аргумента</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="arg-column">a</td>
+                    <td>[0.01; 1.01]</td>
+                    <td>0.01</td>
+                </tr>
+                <tr>
+                    <td class="arg-column">b</td>
+                    <td>[1; 314]</td>
+                    <td>примерно 3.141592 (π)</td>
+                </tr>
+                <tr>
+                    <td class="arg-column">c</td>
+                    <td>[18; 20]</td>
+                    <td>0.4</td>
+                </tr>
+                <tr>
+                    <td class="arg-column">d</td>
+                    <td>[-0.02; 1.414213]</td>
+                    <td>0.02</td>
+                </tr>
+                <tr>
+                    <td class="arg-column">f</td>
+                    <td>[0.0; 0.4]</td>
+                    <td>0.001</td>
+                </tr>
+                <tr>
+                    <td class="arg-column">x</td>
+                    <td>примерно 1.442249</td>
+                    <td>-</td>
+                </tr>
+                </tbody>
+            </table>
+            
+            <div class="precision-control">
+                <div class="form-group inline">
+                    <label for="precision">Представление результата:</label>
+                    <select id="precision" class="test-select">
+                        <option value="4">4 знака после запятой</option>
+                        <option value="6" selected>6 знаков после запятой</option>
+                        <option value="8">8 знаков после запятой</option>
+                        <option value="10">10 знаков после запятой</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Тестирование -->
+        <div class="section">
+            <h2 class="section-title">Тестовые примеры и контрольные примеры</h2>
+            <div class="test-controls">
+                <div class="test-group">
+                    <%# <label for="test-type">Тип тестов:</label> %>
+                    <select id="test-type" class="test-select">
+                        <option value="">Выберите тип</option>
+                        <option value="test">Тестовые примеры</option>
+                        <option value="control">Контрольные примеры</option>
+                        <option value="demo">Демонстрационные примеры</option>
+                    </select>
+                </div>
+                <div class="test-group">
+                    <%# <label for="test-number">Номер теста:</label> %>
+                    <select id="test-number" class="test-select" disabled>
+                        <%# <option value="">Сначала выберите тип</option> %>
+                    </select>
+                </div>
+                <button class="btn" id="loadTest" disabled>Загрузить</button>
+            </div>
+        </div>
+
+        <!-- Выбор метода ввода -->
+        <div class="section">
+            <h2 class="section-title">Ввод данных</h2>
+            <div id="consoleInput" class="input-form">
+                <h3>Ввод параметров функции</h3>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="paramA">a [0.01 - 1.01]:</label>
+                        <input type="number" id="paramA" step="0.01" min="0.01" max="1.01" value="0.50">
+                        <span class="error-message" id="error-paramA"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="paramB">b [1 - 314]:</label>
+                        <input type="number" id="paramB" step="3.141592" min="1" max="314" value="100">
+                        <span class="error-message" id="error-paramB"></span>
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="paramC">c [18 - 20]:</label>
+                        <input type="number" id="paramC" step="0.4" min="18" max="20" value="19">
+                        <span class="error-message" id="error-paramC"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="paramD">d [-0.02 - 1.414213]:</label>
+                        <input type="number" id="paramD" step="0.02" min="-0.02" max="1.414213" value="0.50">
+                        <span class="error-message" id="error-paramD"></span>
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="paramF">f [0.0 - 0.4]:</label>
+                        <input type="number" id="paramF" step="0.001" min="0" max="0.4" value="0.200">
+                        <span class="error-message" id="error-paramF"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="paramX">x (константа):</label>
+                        <input type="number" id="paramX" value="1.442249" readonly>
+                        <span class="error-message" id="error-paramX"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="calculateFunction()">🚀 Вычислить функцию</button>
+                <button class="btn btn-danger" onclick="clearResults()">🗑️ Очистить результаты</button>
+            </div>
+        </div>
+
+        <!-- Результаты -->
+        <div class="section">
+            <h2 class="section-title">Результаты вычислений</h2>
+            <table id="inputTable">
+                <thead>
+                <tr>
+                    <th>Аргумент</th>
+                    <th>Введенное значение</th>
+                    <th>Результат</th>
+                    <th>Погрешность (%)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="arg-column">a</td>
+                    <td id="value-a">-</td>
+                    <td id="result" class="result-cell" rowspan="6">-</td>
+                    <td id="error" class="error-cell" rowspan="6">-</td>
+                </tr>
+                <tr>
+                    <td class="arg-column">b</td>
+                    <td id="value-b">-</td>
+                </tr>
+                <tr>
+                    <td class="arg-column">c</td>
+                    <td id="value-c">-</td>
+                </tr>
+                <tr>
+                    <td class="arg-column">d</td>
+                    <td id="value-d">-</td>
+                </tr>
+                <tr>
+                    <td class="arg-column">f</td>
+                    <td id="value-f">-</td>
+                </tr>
+                <tr>
+                    <td class="arg-column">x</td>
+                    <td id="value-x">-</td>
+                </tr>
+                </tbody>
+            </table>
+            
+            <div id="resultsContainer">
+                <!-- Результаты будут добавляться сюда -->
+            </div>
+        </div>
+
+        <!-- Результаты тестов -->
+        <div class="section" id="testResultsSection" style="display: none;">
+            <h2 class="section-title">📋 Результаты тестирования</h2>
+            <div id="testResultsContainer">
+                <!-- Результаты тестов будут добавляться сюда -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Данные тестов и контрольных примеров
+    const testExamples = <%= FileProcessor.test_examples.to_json %>;
+    const controlExamples = <%= FileProcessor.control_examples.to_json %>;
+    const demoExamples = <%= FileProcessor.demonstration_examples.to_json %>;
+
+    function showMessage(message, type = 'success') {
+        const messageDiv = document.getElementById('message');
+        messageDiv.innerHTML = `<div class="message ${type}">${message}</div>`;
+        setTimeout(() => {
+            messageDiv.innerHTML = '';
+        }, 5000);
+    }
+
+    function showConsoleInput() {
+        document.getElementById('consoleInput').classList.remove('hidden');
+        document.getElementById('fileInput').classList.add('hidden');
+        document.getElementById('consoleMethod').classList.add('active');
+        document.getElementById('fileMethod').classList.remove('active');
+    }
+
+    function showFileInput() {
+        document.getElementById('consoleInput').classList.add('hidden');
+        document.getElementById('fileInput').classList.remove('hidden');
+        document.getElementById('consoleMethod').classList.remove('active');
+        document.getElementById('fileMethod').classList.add('active');
+    }
+
+    // Инициализация выбора тестов
+    document.getElementById('test-type').addEventListener('change', function() {
+        const testType = this.value;
+        const testNumber = document.getElementById('test-number');
+        const loadBtn = document.getElementById('loadTest');
+        
+        testNumber.innerHTML = '<option value="">Выберите номер примера</option>';
+        
+        let examples = [];
+        if (testType === 'test') {
+            examples = testExamples;
+        } else if (testType === 'control') {
+            examples = controlExamples;
+        } else if (testType === 'demo') {
+            examples = demoExamples;
+        }
+        
+        if (examples.length > 0) {
+            examples.forEach(ex => {
+                const option = document.createElement('option');
+                option.value = ex.id;
+                option.textContent = `#${ex.id}: ${ex.name}`;
+                testNumber.appendChild(option);
+            });
+            testNumber.disabled = false;
+        } else {
+            testNumber.disabled = true;
+            loadBtn.disabled = true;
+        }
+    });
+
+    document.getElementById('test-number').addEventListener('change', function() {
+        document.getElementById('loadTest').disabled = !this.value;
+    });
+
+    document.getElementById('loadTest').addEventListener('click', function() {
+        const testType = document.getElementById('test-type').value;
+        const testId = parseInt(document.getElementById('test-number').value);
+        
+        let examples = [];
+        if (testType === 'test') {
+            examples = testExamples;
+        } else if (testType === 'control') {
+            examples = controlExamples;
+        } else if (testType === 'demo') {
+            examples = demoExamples;
+        }
+        
+        const example = examples.find(e => e.id === testId);
+        if (example) {
+            const inputs = example.inputs;
+            document.getElementById('paramA').value = inputs.a;
+            document.getElementById('paramB').value = inputs.b;
+            document.getElementById('paramC').value = inputs.c;
+            document.getElementById('paramD').value = inputs.d;
+            document.getElementById('paramF').value = inputs.f;
+            document.getElementById('paramX').value = inputs.x;
+            
+            showConsoleInput();
+            
+            let message = `Загружен ${testType === 'test' ? 'тестовый' : testType === 'control' ? 'контрольный' : 'демо'} пример №${example.id}\n\n`;
+            message += `${example.name}\n\n`;
+            message += `Описание: ${example.description}`;
+            
+            if (example.reference_result) {
+                message += `\n\nЭталонный результат: ${example.reference_result}`;
+            }
+            
+            showMessage(message, 'success');
+        }
+    });
+
+    function calculateFunction() {
+        const a = parseFloat(document.getElementById('paramA').value);
+        const b = parseFloat(document.getElementById('paramB').value);
+        const c = parseFloat(document.getElementById('paramC').value);
+        const d = parseFloat(document.getElementById('paramD').value);
+        const f = parseFloat(document.getElementById('paramF').value);
+        const x = parseFloat(document.getElementById('paramX').value);
+        const precision = document.getElementById('precision').value;
+
+        fetch('/calculate', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: `a=${a}&b=${b}&c=${c}&d=${d}&f=${f}&x=${x}&precision=${precision}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                displayResult(data.result);
+                showMessage('Вычисление выполнено успешно!', 'success');
+            } else {
+                showMessage('Ошибка: ' + data.error, 'error');
+            }
+        })
+        .catch(error => {
+            showMessage('Ошибка сети: ' + error.message, 'error');
+        });
+    }
+
+    // Параметры всех контрольных примеров (для них всегда показывается погрешность)
+    const CONTROL_EXAMPLES_PARAMS = [
+        { a: 0.01, b: 1.0, c: 18.0, d: -0.02, f: 0.001, x: 1.442249 },
+        { a: 1.01, b: 312.01741, c: 20, d: 1.4, f: 0.4, x: 1.442249 },
+        { a: 0.50, b: 158.0796, c: 19.2, d: 0.70, f: 0.200, x: 1.442249 },
+        { a: 0.50, b: 4.14159, c: 18.8, d: 0.00, f: 0.100, x: 1.442249 },
+        { a: 0.75, b: 101.53088, c: 19.6, d: 1.00, f: 0.350, x: 1.442249 }
+    ];
+
+    // Функция для проверки, является ли это контрольным примером
+    function isControlExample(params) {
+        const epsilon = 0.0001; // Допустимая погрешность при сравнении
+        return CONTROL_EXAMPLES_PARAMS.some(controlParams => 
+            Math.abs(params.a - controlParams.a) < epsilon &&
+            Math.abs(params.b - controlParams.b) < epsilon &&
+            Math.abs(params.c - controlParams.c) < epsilon &&
+            Math.abs(params.d - controlParams.d) < epsilon &&
+            Math.abs(params.f - controlParams.f) < epsilon &&
+            Math.abs(params.x - controlParams.x) < epsilon
+        );
+    }
+
+    // Функция для проверки, является ли это тестовым примером и каким именно
+    function getTestExampleId(params) {
+        const epsilon = 0.0001; // Допустимая погрешность при сравнении
+        for (let i = 0; i < testExamples.length; i++) {
+            const testParams = testExamples[i].inputs;
+            if (Math.abs(params.a - testParams.a) < epsilon &&
+                Math.abs(params.b - testParams.b) < epsilon &&
+                Math.abs(params.c - testParams.c) < epsilon &&
+                Math.abs(params.d - testParams.d) < epsilon &&
+                Math.abs(params.f - testParams.f) < epsilon &&
+                Math.abs(params.x - testParams.x) < epsilon) {
+                return testExamples[i].id;
+            }
+        }
+        return null; // Не является тестовым примером
+    }
+
+    function displayResult(result) {
+        const params = result.parameters;
+        
+        // Обновляем значения аргументов
+        ['a', 'b', 'c', 'd', 'f', 'x'].forEach(arg => {
+            document.getElementById(`value-${arg}`).textContent = params[arg].toFixed(6);
+        });
+
+        // Обновляем общий результат
+        document.getElementById('result').innerHTML =
+            `<span class="result-value">${result.result.toFixed(6)}</span>`;
+
+        // Погрешность показываем:
+        // - ВСЕГДА для контрольных примеров
+        // - ВСЕГДА для значений, введенных пользователем (не тестовых примеров)
+        // - ТОЛЬКО для первого тестового примера (id: 1)
+        const testExampleId = getTestExampleId(params);
+        const shouldShowError = isControlExample(params) || 
+                                testExampleId === null ||  // Пользователь ввел сам
+                                testExampleId === 1;        // Первый тестовый пример
+        
+        if (shouldShowError) {
+            const errorClass = result.within_threshold ? 'result-value' : 'error-value';
+            document.getElementById('error').innerHTML =
+                `<span class="${errorClass}">${result.relative_error_formatted}</span>`;
+        } else {
+            document.getElementById('error').innerHTML = '-';
+        }
+        
+        // Добавляем детали в контейнер результатов
+        const container = document.getElementById('resultsContainer');
+        const resultDiv = document.createElement('div');
+        resultDiv.className = 'result-item';
+        
+        resultDiv.innerHTML = `
+            <h3>Результат вычисления</h3>
+            <p><strong>Параметры:</strong> a=${params.a}, b=${params.b}, c=${params.c}, d=${params.d}, f=${params.f}, x=${params.x}</p>
+            <p><strong>Числитель:</strong> ${result.numerator}</p>
+            <p><strong>Знаменатель:</strong> ${result.denominator}</p>
+            <p><strong>Результат:</strong> ${result.result}</p>
+            <p><strong>Эталон:</strong> ${result.reference}</p>
+            <p><strong>Относительная погрешность:</strong> ${result.relative_error_formatted}%</p>
+            <p><strong>В пределах порога (${result.threshold}):</strong> ${result.within_threshold ? '✅ Да' : '❌ Нет'}</p>
+        `;
+        container.appendChild(resultDiv);
+    }
+
+    function loadExamples(type) {
+        const precision = document.getElementById('precision').value;
+        
+        fetch('/load_examples', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: `type=${type}&precision=${precision}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                displayBatchResults(data.results, type);
+                showMessage(`Загружено ${data.results.length} примеров типа "${type}"`, 'success');
+            } else {
+                showMessage('Ошибка: ' + data.error, 'error');
+            }
+        })
+        .catch(error => {
+            showMessage('Ошибка сети: ' + error.message, 'error');
+        });
+    }
+
+    function displayBatchResults(results, type) {
+        const section = document.getElementById('testResultsSection');
+        section.style.display = 'block';
+        
+        const container = document.getElementById('testResultsContainer');
+        
+        const headerDiv = document.createElement('div');
+        headerDiv.className = 'batch-header';
+        headerDiv.innerHTML = `<h3>Результаты для типа: ${type}</h3>`;
+        container.appendChild(headerDiv);
+        
+        results.forEach(item => {
+            const resultDiv = document.createElement('div');
+            resultDiv.className = 'result-item';
+            
+            const example = item.example;
+            const inputs = example.inputs;
+            
+            let resultHTML = `
+                <h4>${example.name}</h4>
+                <p><em>${example.description}</em></p>
+                <p><strong>Параметры:</strong> a=${inputs.a}, b=${inputs.b}, c=${inputs.c}, d=${inputs.d}, f=${inputs.f}, x=${inputs.x}</p>
+            `;
+            
+            if (item.error) {
+                resultHTML += `<p class="error-text">❌ Ошибка: ${item.error}</p>`;
+                if (item.passed) {
+                    resultHTML += `<p class="success-text">✅ Ошибка ожидалась - тест пройден</p>`;
+                }
+            } else if (item.result) {
+                resultHTML += `
+                    <p><strong>Результат:</strong> ${item.result.result}</p>
+                    <p><strong>Погрешность:</strong> ${item.result.relative_error_formatted}%</p>
+                `;
+                
+                if (item.reference_check) {
+                    const check = item.reference_check;
+                    resultHTML += `
+                        <p><strong>Эталон:</strong> ${check.expected}</p>
+                        <p><strong>Разница:</strong> ${check.difference.toFixed(6)}</p>
+                        <p><strong>В пределах погрешности:</strong> ${check.within_threshold ? '✅ Да' : '❌ Нет'}</p>
+                    `;
+                }
+            }
+            
+            resultDiv.innerHTML = resultHTML;
+            container.appendChild(resultDiv);
+        });
+    }
+
+    function clearResults() {
+        document.getElementById('resultsContainer').innerHTML = '';
+        document.getElementById('testResultsContainer').innerHTML = '';
+        document.getElementById('testResultsSection').style.display = 'none';
+        
+        ['a', 'b', 'c', 'd', 'f', 'x'].forEach(arg => {
+            document.getElementById(`value-${arg}`).textContent = '-';
+        });
+
+        document.getElementById('result').textContent = '-';
+        document.getElementById('error').innerHTML = '-';
+        
+        showMessage('Результаты очищены', 'success');
+    }
+
+    function runAllTests() {
+        clearResults();
+        
+        setTimeout(() => loadExamples('control'), 100);
+        setTimeout(() => loadExamples('test'), 500);
+        setTimeout(() => loadExamples('demo'), 900);
+        
+        showMessage('Все тесты запущены', 'success');
+    }
+
+    // Валидация в реальном времени
+    ['A', 'B', 'C', 'D', 'F'].forEach(param => {
+        const input = document.getElementById(`param${param}`);
+        const errorSpan = document.getElementById(`error-param${param}`);
+        
+        input.addEventListener('input', function() {
+            const value = parseFloat(this.value);
+            
+            fetch('/validate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `param=${param.toLowerCase()}&value=${value}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.valid) {
+                    errorSpan.textContent = '✓ Значение корректно';
+                    errorSpan.style.color = '#4caf50';
+                    input.classList.remove('invalid');
+                    input.classList.add('valid');
+                } else {
+                    errorSpan.textContent = '❌ ' + data.error;
+                    errorSpan.style.color = '#d32f2f';
+                    input.classList.remove('valid');
+                    input.classList.add('invalid');
+                }
+            });
+        });
+    });
+
+    // Показываем ручной ввод по умолчанию
+    showConsoleInput();
+</script>
+</body>
+</html>
+
+
